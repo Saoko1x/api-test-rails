@@ -6,4 +6,7 @@ class User < ApplicationRecord
 
   enum :role, { operario: 0, responsable: 1, admin: 2 }
   validates :name, presence: true
+
+  # Associations
+  has_many :production_orders, foreign_key: 'responsible_id', dependent: :restrict_with_error
 end

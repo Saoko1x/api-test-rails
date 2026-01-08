@@ -10,7 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_032920) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_08_062033) do
+  create_table "production_orders", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "deadline"
+    t.date "expected_end_date", null: false
+    t.integer "order_number", null: false
+    t.bigint "responsible_id", null: false
+    t.date "start_date", null: false
+    t.integer "status", default: 0, null: false
+    t.string "type", null: false
+    t.datetime "updated_at", null: false
+    t.index ["responsible_id"], name: "index_production_orders_on_responsible_id"
+    t.index ["type", "order_number"], name: "index_production_orders_on_type_and_order_number", unique: true
+  end
+
+  create_table "tasks", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description", null: false
+    t.date "expected_end_date", null: false
+    t.bigint "production_order_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["production_order_id"], name: "index_tasks_on_production_order_id"
+  end
+
   create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
@@ -24,4 +48,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_032920) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "production_orders", "users", column: "responsible_id"
+  add_foreign_key "tasks", "production_orders"
 end

@@ -1,0 +1,2 @@
+class NormalProductionOrder < ProductionOrder
+end

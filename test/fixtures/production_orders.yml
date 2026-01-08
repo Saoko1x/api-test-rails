@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  type: 
+  order_number: 1
+  start_date: 2026-01-07
+  expected_end_date: 2026-01-07
+  responsible: one
+  status: 1
+  deadline: 2026-01-07
+
+two:
+  type: 
+  order_number: 1
+  start_date: 2026-01-07
+  expected_end_date: 2026-01-07
+  responsible: two
+  status: 1
+  deadline: 2026-01-07
