@@ -10,4 +10,8 @@ class User < ApplicationRecord
 
   # Associations
   has_many :production_orders, foreign_key: 'responsible_id', dependent: :restrict_with_error
+
+  def self.ransackable_attributes(auth_object = nil)
+    ["id", "email", "name", "role", "created_at", "updated_at"]
+  end
 end

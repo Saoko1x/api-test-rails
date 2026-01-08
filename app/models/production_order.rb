@@ -22,6 +22,32 @@ class ProductionOrder < ApplicationRecord
     ProductionOrderPolicy
   end
 
+  # Tell Pundit to use ProductionOrderPolicy for all subclasses (STI)
+  def self.policy_class
+    ProductionOrderPolicy
+  end
+
+  # Ransack: Define searchable attributes
+  def self.ransackable_attributes(auth_object = nil)
+    [
+      "id",
+      "type",
+      "order_number",
+      "start_date",
+      "expected_end_date",
+      "responsible_id",
+      "status",
+      "deadline",
+      "created_at",
+      "updated_at"
+    ]
+  end
+
+  # Ransack: Define searchable associations
+  def self.ransackable_associations(auth_object = nil)
+    ["responsible", "tasks"]
+  end
+
   private
 
   def set_order_number

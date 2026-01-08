@@ -5,14 +5,29 @@
 
         # GET /api/v1/production_orders
         def index
-          @production_orders = policy_scope(ProductionOrder).includes(:responsible, :tasks)
+          # Aplicar scope de Pundit (filtra por permisos)
+          @q = policy_scope(ProductionOrder).ransack(params[:q])
 
-          render json: @production_orders.as_json(
-            include: {
-              responsible: { only: [:id, :name, :email] },
-              tasks: { only: [:id, :description, :expected_end_date, :status] }
+          # Aplicar filtros de Ransack y paginar
+          @production_orders = @q.result
+                           .includes(:responsible, :tasks)
+                           .page(params[:page])
+                           .per(params[:per_page] || 10)
+
+          render json: {
+            data: @production_orders.as_json(
+              include: {
+                responsible: { only: [:id, :name, :email] },
+                tasks: { only: [:id, :description, :expected_end_date, :status] }
+              }
+            ),
+            meta: {
+              current_page: @production_orders.current_page,
+              total_pages: @production_orders.total_pages,
+              total_count: @production_orders.total_count,
+              per_page: @production_orders.limit_value
             }
-          )
+          }
         end
 
         # GET /api/v1/production_orders/:id

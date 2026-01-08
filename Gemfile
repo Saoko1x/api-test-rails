@@ -10,6 +10,8 @@ gem "devise"
 gem "devise-jwt"
 gem "rack-cors"  # Para permitir peticiones desde frontend en otro dominio
 gem "pundit"
+gem "ransack"
+gem "kaminari"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 
