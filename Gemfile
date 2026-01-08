@@ -7,6 +7,8 @@ gem "mysql2", "~> 0.5"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 gem "devise"
+gem "devise-jwt"
+gem "rack-cors"  # Para permitir peticiones desde frontend en otro dominio
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 

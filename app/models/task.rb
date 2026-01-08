@@ -12,4 +12,9 @@ class Task < ApplicationRecord
   scope :pending, -> { where(status: :pending) }
   scope :finished, -> { where(status: :finished) }
   scope :expired, -> { pending.where('expected_end_date < ?', Date.today) }
+
+  # Helper method
+  def expired?
+    pending? && expected_end_date < Date.today
+  end
 end
