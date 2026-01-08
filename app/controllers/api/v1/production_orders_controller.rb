@@ -5,7 +5,7 @@
 
         # GET /api/v1/production_orders
         def index
-          @production_orders = ProductionOrder.includes(:responsible, :tasks).all
+          @production_orders = policy_scope(ProductionOrder).includes(:responsible, :tasks)
 
           render json: @production_orders.as_json(
             include: {
@@ -17,6 +17,8 @@
 
         # GET /api/v1/production_orders/:id
         def show
+          authorize @production_order
+
           render json: @production_order.as_json(
             include: {
               responsible: { only: [:id, :name, :email] },
@@ -28,6 +30,7 @@
         # POST /api/v1/production_orders
         def create
           @production_order = ProductionOrder.new(production_order_params)
+          authorize @production_order
 
           if @production_order.save
             render json: @production_order.as_json(include: :tasks), status: :created
@@ -38,6 +41,8 @@
 
         # PATCH/PUT /api/v1/production_orders/:id
         def update
+          authorize @production_order
+
           if @production_order.update(production_order_params)
             render json: @production_order.as_json(include: :tasks)
           else
@@ -47,17 +52,21 @@
 
         # DELETE /api/v1/production_orders/:id
         def destroy
+          authorize @production_order
+
           @production_order.destroy
           head :no_content
         end
 
         # GET /api/v1/production_orders/statistics
         def statistics
+          authorize ProductionOrder, :statistics?
+
           current_month = Date.current.beginning_of_month..Date.current.end_of_month
 
           stats = {
-            orders_starting_this_month: ProductionOrder.where(start_date: current_month).count,
-            urgent_orders_deadline_this_month: UrgentProductionOrder.where(deadline: current_month).count
+            orders_starting_this_month: policy_scope(ProductionOrder).where(start_date: current_month).count,
+            urgent_orders_deadline_this_month: policy_scope(UrgentProductionOrder).where(deadline: current_month).count
           }
 
           render json: stats
@@ -65,7 +74,9 @@
 
         # GET /api/v1/production_orders/urgent_with_details
         def urgent_with_details
-          @urgent_orders = UrgentProductionOrder
+          authorize ProductionOrder, :urgent_with_details?
+
+          @urgent_orders = policy_scope(UrgentProductionOrder)
             .select(
               'production_orders.*',
               '(SELECT MAX(expected_end_date) FROM tasks WHERE tasks.production_order_id = production_orders.id AND tasks.status = 0) AS last_pending_task_date',

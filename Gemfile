@@ -9,6 +9,7 @@ gem "puma", ">= 5.0"
 gem "devise"
 gem "devise-jwt"
 gem "rack-cors"  # Para permitir peticiones desde frontend en otro dominio
+gem "pundit"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 

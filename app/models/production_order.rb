@@ -17,6 +17,11 @@ class ProductionOrder < ApplicationRecord
   # Callbacks
   before_validation :set_order_number, on: :create
 
+  # Tell Pundit to use ProductionOrderPolicy for all subclasses (STI)
+  def self.policy_class
+    ProductionOrderPolicy
+  end
+
   private
 
   def set_order_number
