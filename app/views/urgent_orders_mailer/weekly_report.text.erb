@@ -1,0 +1,35 @@
+REPORTE SEMANAL DE ÓRDENES URGENTES
+=====================================
+
+Hola <%= @responsible.name %>,
+
+RESUMEN
+-------
+Total de órdenes urgentes: <%= @total_orders %>
+Órdenes con tareas pendientes: <%= @orders_with_pending_tasks %>
+
+<% if @urgent_orders.any? %>
+ÓRDENES URGENTES CON FECHA LÍMITE EN LOS PRÓXIMOS 7 DÍAS:
+-----------------------------------------------------------
+
+<% @urgent_orders.each do |order| %>
+Orden #<%= order.order_number %> - <%= order.status.upcase %>
+Fecha límite: <%= order.deadline.strftime('%d/%m/%Y') %>
+Fecha de inicio: <%= order.start_date.strftime('%d/%m/%Y') %>
+Fecha fin prevista: <%= order.expected_end_date.strftime('%d/%m/%Y') %>
+
+<% if order.tasks.any? %>
+Tareas:
+<% order.tasks.each do |task| %>
+  • <%= task.description %> - <%= task.status.upcase %> (Fecha: <%= task.expected_end_date.strftime('%d/%m/%Y') %>)
+<% end %>
+<% end %>
+
+---
+
+<% end %>
+<% else %>
+¡Excelente! No tienes órdenes urgentes con fecha límite en los próximos 7 días.
+<% end %>
+
+Este es un reporte automático generado por el Sistema de Gestión de Producción.
